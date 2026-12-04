@@ -1,21 +1,18 @@
 const parts = {
-  membrane: { name: "الغشاء الخلوي", text: "يحمي الخلية ويتحكم فيما يدخل ويخرج.", img: "membrane.png" },
-  nucleus: { name: "النواة", text: "مركز تحكم الخلية، وفيها المعلومات الوراثية.", img: "nucleus.png" },
-  cytoplasm: { name: "السيتوبلازم", text: "مادة تملأ الخلية وفيها تحدث التفاعلات.", img: "cell.png" },
-  mitochondria: { name: "الميتوكوندريا", text: "تنتج الطاقة للخلية.", img: "mitochondria.png" }
+  membrane: { name: "الغشاء الخلوي", text: "يحمي الخلية ويتحكم فيما يدخل ويخرج." },
+  nucleus: { name: "النواة", text: "مركز تحكم الخلية، وفيها المعلومات الوراثية." },
+  cytoplasm: { name: "السيتوبلازم", text: "مادة تملأ الخلية وفيها تحدث التفاعلات." },
+  mitochondria: { name: "الميتوكوندريا", text: "تنتج الطاقة للخلية." }
 };
 
 const info = document.getElementById("info");
 const title = document.getElementById("infoTitle");
 const text = document.getElementById("infoText");
-const infoImg = document.getElementById("infoImg");
 const buttons = [...document.querySelectorAll(".part")];
 
 function showPart(key) {
   title.textContent = parts[key].name;
   text.textContent = parts[key].text;
-  infoImg.src = parts[key].img;
-  infoImg.alt = parts[key].name;
   info.classList.remove("flash");
   void info.offsetWidth;
   info.classList.add("flash");
