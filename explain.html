@@ -23,14 +23,46 @@
       <button class="part cytoplasm" data-part="cytoplasm">السيتوبلازم</button>
       <button class="part mitochondria" data-part="mitochondria">الميتوكوندريا</button>
     </div>
-    <section id="info" class="info" aria-live="polite">
-      <h2 id="infoTitle">اضغط على جزء من الخلية</h2> <img i
-      <p id="infoText">استخدم الماوس أو الأسهم وزر Enter.</p>
-    </section>
-   
-  <a class="back-btn" href="index.html">🏠 الرئيسية</a>
-</main>
 
- <script src="app.js?v=2"></script>
+    <section id="info" class="info" aria-live="polite">
+      <h2 id="infoTitle">اضغط على جزء من الخلية</h2>
+      <p id="infoText">اضغط على أي كلمة لتعرف وظيفة هذا الجزء.</p>
+    </section>
+
+    <a class="back-btn" href="index.html">🏠 الرئيسية</a>
+  </main>
+
+  <script>
+    var parts = {
+      membrane: ["الغشاء الخلوي", "هو الغلاف الرقيق الذي يحيط بالخلية ويحميها، ويتحكم فيما يدخل إليها ويخرج منها."],
+      nucleus: ["النواة", "هي مركز التحكم في الخلية، وتحتوي على المادة الوراثية التي تحمل صفات الكائن الحي."],
+      cytoplasm: ["السيتوبلازم", "مادة شبه سائلة تملأ الخلية وتوجد فيها الأجزاء الأخرى، وفيها تحدث معظم التفاعلات الحيوية."],
+      mitochondria: ["الميتوكوندريا", "تُسمى بيت الطاقة في الخلية، لأنها تُنتج الطاقة اللازمة للخلية لتقوم بوظائفها."]
+    };
+
+    var infoBox = document.getElementById("info");
+    var infoTitle = document.getElementById("infoTitle");
+    var infoText = document.getElementById("infoText");
+    var btns = document.querySelectorAll(".part");
+
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = parts[b.getAttribute("data-part")];
+        infoTitle.textContent = p[0];
+        infoText.textContent = p[1];
+        infoBox.classList.remove("flash");
+        void infoBox.offsetWidth;
+        infoBox.classList.add("flash");
+      });
+    });
+
+    var size = 22;
+    function setSize(n) {
+      size = Math.min(40, Math.max(16, n));
+      document.documentElement.style.setProperty("--size", size + "px");
+    }
+    document.getElementById("fontUp").onclick = function () { setSize(size + 4); };
+    document.getElementById("fontDown").onclick = function () { setSize(size - 4); };
+  </script>
 </body>
 </html>
