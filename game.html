@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لعبة الخلية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>لعبة الخلية</h1></header>
+
+  <main class="game">
+    <p>اسحب الاسم إلى مكانه، أو اضغط على الاسم ثم على المكان.</p>
+
+    <div class="cell">
+      <button class="slot slot-membrane" data-part="membrane">؟</button>
+      <button class="slot slot-nucleus" data-part="nucleus">؟</button>
+      <button class="slot slot-cytoplasm" data-part="cytoplasm">؟</button>
+      <button class="slot slot-mitochondria" data-part="mitochondria">؟</button>
+    </div>
+
+    <div id="words" class="words"></div>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+
+    <section id="win" class="result" hidden>
+      <h2>أحسنت! أكملت اللعبة</h2>
+      <div id="winStars" class="stars"></div>
+      <button id="again" class="next-btn">العب مرة أخرى</button>
+    </section>
+
+    <a class="back-btn" href="index.html">🏠 الرئيسية</a>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فيديو الخلية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>فيديو الخلية</h1></header>
+
+  <main class="videos">
+    <section class="video-card">
+      <h2>🎬 فيديو الشرح</h2>
+      <video src="videos/explain.mp4" controls playsinline></video>
+      <p class="missing" hidden>الفيديو قريباً</p>
+    </section>
+
+    <section class="video-card">
+      <h2>🤟 فيديو لغة الإشارة</h2>
+      <video src="videos/sign.mp4" controls playsinline></video>
+      <p class="missing" hidden>الفيديو قريباً</p>
+    </section>
+
+    <button id="slow" class="next-btn">⏪ تشغيل بطيء</button>
+    <a class="back-btn" href="index.html">🏠 الرئيسية</a>
+  </main>
+
+  <script src="video.js"></script>
+</body>
+</html>
