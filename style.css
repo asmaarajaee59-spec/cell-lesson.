@@ -112,7 +112,7 @@ header {
 .cell {
   position: relative; width: min(92vw, 460px); aspect-ratio: 500 / 430; height: auto;
   margin: 24px auto; border: 0; border-radius: 0;
-  background: url("images/cell.png") center / contain no-repeat;
+background: url("cell.png") center / contain no-repeat;
 }
 .membrane, .nucleus, .cytoplasm, .mitochondria,
 .slot-membrane, .slot-nucleus, .slot-cytoplasm {
